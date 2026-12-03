@@ -1,0 +1,22 @@
+import numpy as np
+
+arr = np.array([1,2,3])
+arr1 = np.array([1.2,2.01,3.13])
+radii = np.array([1,2,3])
+
+print("===========================")
+print(np.sqrt(arr))
+print("===========================")
+print(np.round(arr1))
+print("===========================")
+print(np.pi*radii**2)
+print("===========================")
+print(arr + arr1)
+print("===========================")
+print(arr - arr1)
+print("===========================")
+print(arr * arr1)
+print("===========================")
+print(arr / arr1)
+print("===========================")
+print(arr ** arr1)

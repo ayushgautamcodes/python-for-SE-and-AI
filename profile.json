@@ -1,0 +1,10 @@
+{
+    "username": "ayush_dev",
+    "level": 4,
+    "skills": [
+        "Python",
+        "file I/O",
+        "JSON"
+    ],
+    "active": true
+}

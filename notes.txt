@@ -1,0 +1,2 @@
+day 3: learned exception handling
+day 3: learned file I/O

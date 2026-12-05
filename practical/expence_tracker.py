@@ -1,10 +1,20 @@
 import json
 from datetime import datetime
+FILENAME = "expense.json"
 
-filename = "expense.json"
+def load_data():
+    try:
+        with open(FILENAME, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"expense": []}
+    except json.JSONDecodeError:
+        print(f"Error: {FILENAME} is corrupted and cannot be read.")
+        return None
 
-print("=========EXPENSE TRACKER=========")
-
+def save_data(data):
+    with open(FILENAME, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)
 
 def get_expense_input():
     while True:
@@ -53,27 +63,42 @@ def get_expense_input():
         "paymentMethod": pay_method
     }
 
-try:
-    with open(filename, "r", encoding="utf-8") as f:
-        data = json.load(f)
-except FileNotFoundError:
-    print(f"{filename} is not found, Starting with default data")
-    data = {"expense": []}
-except json.JSONDecodeError:
-    print(f"{filename} is corrupted and can not be read")
-    data = None
+print("=========EXPENSE TRACKER=========")
 
-if data is not None:
-    new_expense = get_expense_input()
-    new_expense["id"] = len(data["expense"]) + 1  # Auto-generate an ID
+while True:
+    print("1-> Add expense in the list","\n2-> calculate all expenses","\n3-> view all expenses")
+    choice = input("choose from the given option(1,2,3): ")
+    if choice == "1":
+        data = load_data()
+        if data is not None:
+            new_expense = get_expense_input()
+            new_expense["id"] = len(data["expense"])+1
+            data["expense"].append(new_expense)
+            save_data(data)
+            print("Expence saved!")
+    elif choice == "2":
+        data = load_data()
+        total = sum(item["amount"] for item in data["expense"])
+        print(f"Total expenses so far: {total:.2f}")
 
-    data["expense"].append(new_expense)
+    elif choice == "3":
+            data = load_data()
+            if data is not None:
+                if not data["expense"]:
+                    print("No expenses recorded yet.")
+                else:
+                    print("\n--- All Expenses ---")
+                    for item in data["expense"]:
+                        print(
+                            f"#{item['id']} | {item['date']} | {item['category']} | "
+                            f"{item['amount']:.2f} | {item['paymentMethod']}"
+                        )
 
-    with open(filename, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=4)
-    print("Expense saved successfully!")
+    elif choice == "4":
+            print("Goodbye!")
+            break
 
-    total = 0
-    for item in data["expense"]:
-        total += item["amount"]
-    print(f"Total expenses so far: {total:.2f}")
+    else:
+            print("Invalid choice! Choose from 1, 2, 3, or 4.")
+            
+

@@ -6,6 +6,20 @@
             "date": "2026-12-4",
             "paymentMethod": "UPI",
             "id": 1
+        },
+        {
+            "amount": 2000.0,
+            "category": "travel",
+            "date": "2026-12-04",
+            "paymentMethod": "Cash",
+            "id": 2
+        },
+        {
+            "amount": 100.0,
+            "category": "food",
+            "date": "2026-12-04",
+            "paymentMethod": "UPI",
+            "id": 3
         }
     ]
 }
